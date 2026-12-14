@@ -1,0 +1,24 @@
+{
+  "name": "cyberpunk-css",
+  "version": "0.1.0",
+  "description": "ネオン・サイバーパンク調の、依存のない CSS テーマ",
+  "keywords": ["css", "theme", "cyberpunk", "neon", "dark", "stylesheet"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sh-sunfaded/cyberpank-css.git"
+  },
+  "style": "dist/cyberpunk.css",
+  "main": "dist/cyberpunk.css",
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "exports": {
+    ".": "./dist/cyberpunk.css",
+    "./min": "./dist/cyberpunk.min.css",
+    "./src": "./src/cyberpunk.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  }
+}
