@@ -1,128 +1,135 @@
 # cyberpunk-css
 
-深い紫黒の背景に、シアンとピンクのネオン枠を載せる CSS テーマ。依存はなく、JavaScript も使わない。
+A neon / cyberpunk CSS theme. Dark violet-black backgrounds with cyan and pink glowing borders. No dependencies, no JavaScript.
 
-- 1 ファイルで読み込める (`dist/cyberpunk.css`、圧縮版は `dist/cyberpunk.min.css`)
-- 色と書体は `--cp-*` のカスタムプロパティで定義しているので、上書きでテーマを作れる
-- 部品は `.cp-*` のクラス。素の `button` や `table`、`pre` などは見た目を整えるだけで、クラスなしで使える
-- 外部フォントは読み込まない。フォントを使うかどうかは利用者が決める
+[日本語版 README](README.ja.md)
 
-## 使い方
+- One file to load: `dist/cyberpunk.css` (or the minified `dist/cyberpunk.min.css`).
+- Every color and font is a CSS custom property (`--cp-*`), so you can override the look or add your own themes.
+- Components use `.cp-*` classes. Plain elements (`button`, `table`, `pre`, `input`, ...) are styled without classes.
+- No fonts are bundled. The font stacks fall back to what is installed; load your own fonts if you want.
+- Includes four theme presets: `synth` (default), `acid`, `ice`, and `light`.
+
+## Quick start
 
 ```html
 <link rel="stylesheet" href="dist/cyberpunk.css">
 
-<body class="cp-scanlines">  <!-- 走査線を画面全体に重ねる (任意) -->
+<body class="cp-scanlines">        <!-- optional: scanlines across the whole screen -->
   <header class="cp-topbar">
     <span class="cp-brand">my app</span>
   </header>
 
   <section class="cp-panel cp-panel--brackets">
     <h1><span class="cp-glitch" data-text="HELLO">HELLO</span></h1>
-    <p>本文は白。ネオン色は枠・見出し・ボタン・状態だけに使う。</p>
-    <button class="cp-btn cp-btn--hot">実行する</button>
+    <p>Body text stays readable. Neon colors go on borders, headings, buttons and states.</p>
+    <button class="cp-btn cp-btn--hot">Run</button>
   </section>
 </body>
 ```
 
-フォントを使う場合は、利用者側で読み込む (任意):
+Optional fonts (load them in your own page):
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Oxanium:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oxanium:wght@500;700&display=swap">
 ```
 
-## 部品
+## Components
 
-| クラス | 用途 | 修飾 |
+| Class | Use | Modifiers |
 | --- | --- | --- |
-| `.cp-btn` | ボタン (枠シアン、塗りなし) | `--primary` 塗り / `--hot` 強い操作 / `--warn` 強調 / `--danger` 停止 / `--ghost` 控えめ / `--sm` `--lg` 大きさ |
-| `.cp-tag` | 小さなラベル | `--pink` `--yellow` `--green` `--purple` `--orange` |
-| `.cp-status` | 状態記号つきの文字 (○ 未着手 / △ 挑戦中 / ✔ 正解 / ✕ 不正解) | `--ok` `--warn` `--error` |
-| `.cp-progress` `.cp-progress__fill` | 進捗バー (幅を `style="width: 62%"` で指定) | |
-| `.cp-spinner` | 読み込み中の回転 | |
-| `.cp-alert` | 通知枠 | `--info` `--ok` `--error` (既定は黄) |
-| `.cp-panel` | ネオン枠の面 | `--brackets` 四隅の角 |
-| `.cp-panel__title` | パネル内の見出し (左に黄の線) | |
-| `.cp-stat` `.cp-stat__value` `.cp-stat__label` | 数値の統計タイル | |
-| `.cp-tabs` `.cp-tab` | タブ。選択中は `aria-selected="true"` | |
-| `.cp-modal-backdrop` `.cp-modal` `.cp-modal__actions` | モーダル (表示・非表示は利用者が行う) | |
-| `.cp-topbar` `.cp-brand` `.cp-spacer` | 上部バー | |
-| `[data-cp-tooltip]` | ホバー・フォーカスで出る説明 (属性の値が文字) | |
-| `.cp-glow` `.cp-glow--hot` `.cp-glow--warn` | 発光する文字 | |
-| `.cp-flicker` | 明滅する文字 | |
-| `.cp-glitch` (`data-text` が必要) | グリッチする文字 | |
-| `.cp-scanlines` | 走査線 (`body` に付けると画面全体) | |
-| `.cp-stack` `.cp-row` `.cp-grid` | 縦並び・横並び・格子 (レイアウトの補助) | |
-| `.cp-muted` | 薄い補足の文字 | |
+| `.cp-btn` | Button (outlined by default) | `--primary` filled accent · `--hot` strong action · `--warn` highlight · `--danger` destructive · `--ghost` subtle · `--sm` `--lg` size |
+| `.cp-tag` | Small label | `--pink` `--yellow` `--green` `--purple` `--orange` |
+| `.cp-status` | Colored dot + text | `--info` `--success` `--warning` `--danger` |
+| `.cp-progress` `.cp-progress__fill` | Progress bar (set the width with `style="width: 62%"`) | |
+| `.cp-spinner` | Loading indicator | |
+| `.cp-alert` | Message box (default: warning color) | `--info` `--success` `--danger` |
+| `.cp-panel` | Bordered surface | `--brackets` corner accents |
+| `.cp-panel__title` | Heading inside a panel | |
+| `.cp-stat` `.cp-stat__value` `.cp-stat__label` | Big-number tile | |
+| `.cp-tabs` `.cp-tab` | Tabs; mark the selected one with `aria-selected="true"` | |
+| `.cp-modal-backdrop` `.cp-modal` `.cp-modal__actions` | Modal dialog (you handle show/hide) | |
+| `.cp-topbar` `.cp-brand` `.cp-brand--prompt` `.cp-spacer` | Top bar | |
+| `[data-cp-tooltip]` | Tooltip shown on hover and focus; the attribute value is the text | |
+| `.cp-glow` `.cp-glow--hot` `.cp-glow--warn` | Glowing text | |
+| `.cp-flicker` | Flickering text | |
+| `.cp-glitch` (needs `data-text`) | Glitching text | |
+| `.cp-scanlines` | Scanline overlay (on `body`, it covers the viewport) | |
+| `.cp-stack` `.cp-row` `.cp-grid` | Layout helpers (column, row, auto-fit grid) | |
+| `.cp-muted` | Secondary text | |
 
-素の要素の既定の見た目: `body` (背景の格子と放射光)、`h1`〜`h4` (表示用の書体、見出し色)、`a`、`:focus-visible` (黄の枠)、`::selection`、`code` `pre` `kbd` `mark`、`table`、`blockquote`、`hr`、`input` `select` `textarea` `label`、`details` `summary`、`li::marker`。
+Plain elements are styled by default: `body` (grid and glow background), `h1`–`h4`, `a`, `:focus-visible`, `::selection`, `code`, `pre`, `kbd`, `mark`, `table`, `blockquote`, `hr`, `input`, `select`, `textarea`, `label`, `details`/`summary`, and list markers.
 
-## テーマ
+## Themes
 
-既定は **synth** (シアン・ピンク)。`<html data-cp-theme="…">` で切り替える。
+Set `data-cp-theme` on `<html>` (or on any element, to theme just that part of the page).
 
-| 値 | 雰囲気 |
+| Value | Look |
 | --- | --- |
-| (なし) | synth: シアン・ピンク・黄 |
-| `acid` | 緑・黄・橙 |
-| `ice` | 水色・藤色・白に近い黄 |
+| (none) | `synth`: cyan, pink, yellow on dark |
+| `acid` | green, yellow, orange on dark |
+| `ice` | light blue, lavender, pale yellow on dark |
+| `light` | the same accents on a light background |
 
 ```js
 document.documentElement.dataset.cpTheme = "acid";
 ```
 
-`data-cp-theme` は `<div>` などにも付けられる。その中だけテーマが変わる。
+## Customizing
 
-## カスタマイズ
-
-役割の色 (3 つ) を上書きすると、枠・ボタン・リンク・強調が一斉に変わる。
+Override the three role colors and every border, button, link and highlight follows:
 
 ```css
 :root {
-  --cp-accent: #ff9e64;      /* 枠・リンク・主要ボタン */
-  --cp-accent-hot: #b967ff;  /* 強い操作・警告・装飾 */
-  --cp-highlight: #fcee0a;   /* 強調・選択中・フォーカス */
+  --cp-accent: #ff9e64;      /* borders, links, primary buttons */
+  --cp-accent-hot: #b967ff;  /* strong actions, decoration */
+  --cp-highlight: #fcee0a;   /* emphasis, selected state, focus ring */
 }
 ```
 
-トークン一覧は `src/cyberpunk.css` の先頭にある。
+Tokens (defined at the top of `src/cyberpunk.css`):
 
-| 区分 | トークン |
+| Group | Tokens |
 | --- | --- |
-| 面 | `--cp-bg` `--cp-grid` `--cp-surface` `--cp-surface-raised` `--cp-surface-deep` `--cp-border` |
-| 文字 | `--cp-text` `--cp-text-soft` `--cp-text-faint` `--cp-chalk` `--cp-heading` |
-| ネオン | `--cp-cyan` `--cp-pink` `--cp-yellow` `--cp-green` `--cp-purple` `--cp-orange` |
-| 役割 | `--cp-accent` `--cp-accent-hot` `--cp-highlight` |
-| 薄い塗り | `--cp-highlight-wash` `--cp-danger-wash` |
-| 書体 | `--cp-font-body` `--cp-font-display` `--cp-font-mono` |
+| Surfaces | `--cp-bg` `--cp-grid` `--cp-surface` `--cp-surface-raised` `--cp-surface-deep` `--cp-border` |
+| Text | `--cp-text` `--cp-text-soft` `--cp-text-faint` `--cp-chalk` `--cp-heading` |
+| Neon palette | `--cp-cyan` `--cp-pink` `--cp-yellow` `--cp-green` `--cp-purple` `--cp-orange` |
+| Semantic (fixed across themes) | `--cp-info` `--cp-success` `--cp-warning` `--cp-danger` |
+| Roles (theme presets change these) | `--cp-accent` `--cp-accent-hot` `--cp-highlight` `--cp-on-fill` |
+| Tints | `--cp-highlight-wash` `--cp-danger-wash` |
+| Fonts | `--cp-font-body` `--cp-font-display` `--cp-font-mono` |
 
-## 動きを減らす設定
+`--cp-on-fill` is the text color used on filled accent or highlight backgrounds. It is dark in the dark themes and white in `light`.
 
-`prefers-reduced-motion: reduce` のとき、アニメーションと遷移はすべて止まる。
+## Accessibility
 
-## ブラウザ
+- `prefers-reduced-motion: reduce` turns off all animations and transitions.
+- Focus is shown with a visible outline on `:focus-visible`.
+- The text color tokens are tuned for dark backgrounds, with a separate light palette. Check contrast when you change the colors.
 
-`color-mix()` を使っているので、2023 年以降の主要ブラウザ (Chrome 111+、Safari 16.2+、Firefox 113+) が対象。
+## Browser support
 
-## 開発
+Uses `color-mix()`, so it needs Chrome 111+, Safari 16.2+ or Firefox 113+.
+
+## Development
 
 ```sh
-npm run build   # src/cyberpunk.css から dist/ を生成
-npm run check   # dist/ が src と一致するか確かめる (CI 向け)
+npm run build   # generate dist/ from src/cyberpunk.css
+npm run check   # fail if dist/ is out of date (for CI)
 ```
 
-見本: `examples/index.html` をブラウザで開く (`dist/` を相対パスで読むので、リポジトリのまま開ける)。
+Open `examples/index.html` in a browser (served over HTTP, so that the stylesheet can be read by tools). It loads `dist/` with a relative path.
 
-## 構成
+## Layout
 
 ```
-src/cyberpunk.css        本体 (編集するのはここ)
-dist/cyberpunk.css       配布用 (src と同じ内容)
-dist/cyberpunk.min.css   配布用 (圧縮)
-examples/index.html      見本
-scripts/build.mjs        dist を生成する
+src/cyberpunk.css        the theme (edit this)
+dist/cyberpunk.css       distributable, same content as src
+dist/cyberpunk.min.css   minified
+examples/index.html      demo page with every component
+scripts/build.mjs        builds dist/
 ```
 
-## ライセンス
+## License
 
-MIT。[LICENSE](LICENSE) を参照。
+MIT. See [LICENSE](LICENSE).

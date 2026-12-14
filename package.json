@@ -1,7 +1,7 @@
 {
   "name": "cyberpunk-css",
   "version": "0.1.0",
-  "description": "ネオン・サイバーパンク調の、依存のない CSS テーマ",
+  "description": "A dependency-free neon / cyberpunk CSS theme with themeable tokens",
   "keywords": ["css", "theme", "cyberpunk", "neon", "dark", "stylesheet"],
   "license": "MIT",
   "repository": {

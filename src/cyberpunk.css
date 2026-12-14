@@ -1,30 +1,31 @@
 /* =====================================================================
-   cyberpunk.css — ネオン・サイバーパンク調の CSS テーマ
-   依存なし。フォントは同梱しない (OS のフォント、または利用者が読み込んだフォントを使う)。
-   色・書体はすべて CSS カスタムプロパティ (--cp-*) で定義している。
-   部品は .cp-* のクラスで使う。素の HTML 要素 (body, a, table, pre など) はそのまま整える。
+   cyberpunk-css — a neon / cyberpunk CSS theme
+   No dependencies. No fonts are bundled: the stack uses installed fonts,
+   or whatever the consumer loads. Every color and font is a CSS custom
+   property (--cp-*). Components use .cp-* classes; plain HTML elements
+   (body, a, table, pre, input, ...) are styled directly.
    ===================================================================== */
 
-/* ---------------------------------------------------------------- トークン */
+/* ---------------------------------------------------------------- tokens */
 :root {
   color-scheme: dark;
 
-  /* 面 */
-  --cp-bg: #0d0221;              /* 背景 (深い紫黒) */
-  --cp-grid: #190c40;            /* 背景の格子線 */
-  --cp-surface: #130a2e;         /* パネル */
-  --cp-surface-raised: #1d1148;  /* 一段上の面 */
-  --cp-surface-deep: #07011a;    /* 入力欄・コードの面 */
-  --cp-border: #3d2c7a;          /* 区切り線 */
+  /* Surfaces */
+  --cp-bg: #0d0221;               /* page background */
+  --cp-grid: #190c40;             /* background grid lines */
+  --cp-surface: #130a2e;          /* panels */
+  --cp-surface-raised: #1d1148;   /* one level above a panel */
+  --cp-surface-deep: #07011a;     /* inputs, code blocks */
+  --cp-border: #3d2c7a;           /* dividers */
 
-  /* 文字 */
+  /* Text */
   --cp-text: #f4f1ff;
   --cp-text-soft: #cfc8f2;
   --cp-text-faint: #a095d6;
-  --cp-chalk: #e8fbff;           /* コードの文字 */
-  --cp-heading: #7efff5;         /* 見出し */
+  --cp-chalk: #e8fbff;            /* code text */
+  --cp-heading: #7efff5;          /* headings */
 
-  /* ネオン (素の色) */
+  /* Neon palette (raw colors) */
   --cp-cyan: #05d9e8;
   --cp-pink: #ff4d8d;
   --cp-yellow: #fcee0a;
@@ -32,22 +33,33 @@
   --cp-purple: #b967ff;
   --cp-orange: #ff9e64;
 
-  /* 役割 — テーマ切り替えはここを上書きする */
-  --cp-accent: var(--cp-cyan);        /* リンク・フォーカス・主要ボタン・枠 */
-  --cp-accent-hot: var(--cp-pink);    /* 強い操作・警告・装飾 */
-  --cp-highlight: var(--cp-yellow);   /* 強調・選択中・フォーカス */
+  /* Semantic colors. These stay fixed across themes so that states
+     always read the same way. */
+  --cp-info: var(--cp-cyan);
+  --cp-success: var(--cp-green);
+  --cp-warning: var(--cp-yellow);
+  --cp-danger: var(--cp-pink);
 
-  /* 薄い塗り */
+  /* Roles. Theme presets override these. */
+  --cp-accent: var(--cp-cyan);        /* links, focus ring, primary buttons, borders */
+  --cp-accent-hot: var(--cp-pink);    /* strong actions, decoration */
+  --cp-highlight: var(--cp-yellow);   /* emphasis, selected state, focus ring */
+  --cp-on-fill: var(--cp-bg);         /* text placed on a filled accent/highlight */
+
+  /* Light tints */
   --cp-highlight-wash: #2d1a63;
   --cp-danger-wash: #3d0b27;
 
-  /* 書体 (フォールバック込み) */
-  --cp-font-body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
-  --cp-font-display: "Oxanium", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
-  --cp-font-mono: "JetBrains Mono", "BIZ UDGothic", "SFMono-Regular", Consolas, "Noto Sans Mono CJK JP", monospace;
+  /* Fonts (fallbacks included; no font files are loaded) */
+  --cp-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --cp-font-display: "Oxanium", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --cp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Noto Sans Mono CJK JP", monospace;
 }
 
-/* テーマのプリセット: <html data-cp-theme="…"> で切り替える */
+/* Theme presets: set <html data-cp-theme="..."> (or on any element) */
 html[data-cp-theme="acid"] {
   --cp-accent: var(--cp-green);
   --cp-accent-hot: var(--cp-yellow);
@@ -60,8 +72,32 @@ html[data-cp-theme="ice"] {
   --cp-highlight: #fff3a3;
   --cp-heading: #d8f4ff;
 }
+html[data-cp-theme="light"] {
+  color-scheme: light;
+  --cp-bg: #f6f3ff;
+  --cp-grid: #e4dcf7;
+  --cp-surface: #ffffff;
+  --cp-surface-raised: #efe9ff;
+  --cp-surface-deep: #ece7fb;
+  --cp-border: #c9bdf0;
+  --cp-text: #1b1038;
+  --cp-text-soft: #3e3470;
+  --cp-text-faint: #6f64a6;
+  --cp-chalk: #1b1038;
+  --cp-heading: #00717d;
+  --cp-info: #00838f;
+  --cp-success: #0a8a4a;
+  --cp-warning: #b38600;
+  --cp-danger: #d6246e;
+  --cp-accent: #00838f;
+  --cp-accent-hot: #d6246e;
+  --cp-highlight: #b38600;
+  --cp-on-fill: #ffffff;
+  --cp-highlight-wash: #fff3b0;
+  --cp-danger-wash: #ffe0ec;
+}
 
-/* ---------------------------------------------------------------- 素の要素 */
+/* ---------------------------------------------------------------- base elements */
 *, *::before, *::after { box-sizing: border-box; }
 * { scrollbar-width: thin; scrollbar-color: var(--cp-accent) var(--cp-surface-deep); }
 
@@ -108,7 +144,7 @@ a:hover { color: var(--cp-heading); text-decoration-color: var(--cp-heading); }
   outline-offset: 2px;
   box-shadow: 0 0 0 6px var(--cp-bg);
 }
-::selection { background: var(--cp-accent); color: var(--cp-bg); }
+::selection { background: var(--cp-accent); color: var(--cp-on-fill); }
 
 ul, ol { padding-left: 1.4em; }
 li::marker { color: var(--cp-accent-hot); }
@@ -156,7 +192,7 @@ kbd {
   border: 1px solid var(--cp-accent);
   border-bottom-width: 2px;
 }
-mark { padding: 0 0.2em; color: var(--cp-bg); background: var(--cp-highlight); }
+mark { padding: 0 0.2em; color: var(--cp-on-fill); background: var(--cp-highlight); }
 
 table { margin: 1em 0; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--cp-border); }
@@ -188,8 +224,8 @@ textarea:focus {
 input[type="checkbox"], input[type="radio"] { accent-color: var(--cp-accent); }
 :disabled { opacity: 0.5; }
 
-/* ---------------------------------------------------------------- ボタン */
-/* 素の button と .cp-btn が同じ見た目。クラスのないボタンだけに基本形を当てる */
+/* ---------------------------------------------------------------- buttons */
+/* A bare <button> (no class) gets the base look. Classed buttons use .cp-btn. */
 .cp-btn,
 button:not([class]) {
   display: inline-flex;
@@ -211,18 +247,18 @@ button:not([class]) {
 }
 .cp-btn:hover:not(:disabled),
 button:not([class]):hover:not(:disabled) {
-  color: var(--cp-bg);
+  color: var(--cp-on-fill);
   background: var(--cp-accent);
 }
 .cp-btn:active:not(:disabled) { transform: translate(1px, 1px); }
 .cp-btn:disabled, button:not([class]):disabled { opacity: 0.45; cursor: default; }
 
 .cp-btn--primary,
-.cp-btn.cp-btn--primary:hover:not(:disabled) { color: var(--cp-bg); background: var(--cp-accent); }
+.cp-btn.cp-btn--primary:hover:not(:disabled) { color: var(--cp-on-fill); background: var(--cp-accent); }
 .cp-btn--primary:hover:not(:disabled) { filter: brightness(1.15); }
 
 .cp-btn--hot,
-.cp-btn.cp-btn--hot:hover:not(:disabled) { color: var(--cp-bg); background: var(--cp-accent-hot); border-color: var(--cp-accent-hot); }
+.cp-btn.cp-btn--hot:hover:not(:disabled) { color: var(--cp-on-fill); background: var(--cp-accent-hot); border-color: var(--cp-accent-hot); }
 .cp-btn--hot {
   padding: 8px 30px;
   font-size: 15px;
@@ -231,7 +267,7 @@ button:not([class]):hover:not(:disabled) {
 .cp-btn--hot:hover:not(:disabled) { filter: brightness(1.12); }
 
 .cp-btn--warn,
-.cp-btn.cp-btn--warn:hover:not(:disabled) { color: var(--cp-bg); background: var(--cp-highlight); border-color: var(--cp-highlight); }
+.cp-btn.cp-btn--warn:hover:not(:disabled) { color: var(--cp-on-fill); background: var(--cp-highlight); border-color: var(--cp-highlight); }
 .cp-btn--warn {
   color: var(--cp-highlight);
   background: var(--cp-bg);
@@ -239,8 +275,8 @@ button:not([class]):hover:not(:disabled) {
 }
 
 .cp-btn--danger,
-.cp-btn.cp-btn--danger:hover:not(:disabled) { color: var(--cp-bg); background: var(--cp-accent-hot); border-color: var(--cp-accent-hot); }
-.cp-btn--danger { color: var(--cp-accent-hot); background: var(--cp-bg); box-shadow: none; }
+.cp-btn.cp-btn--danger:hover:not(:disabled) { color: var(--cp-on-fill); background: var(--cp-danger); border-color: var(--cp-danger); }
+.cp-btn--danger { color: var(--cp-danger); background: var(--cp-bg); box-shadow: none; }
 
 .cp-btn--ghost { font-weight: 400; color: var(--cp-text); border-width: 1px; border-color: var(--cp-accent); box-shadow: none; }
 .cp-btn--ghost:hover:not(:disabled) { color: var(--cp-text); background: var(--cp-highlight-wash); }
@@ -248,7 +284,7 @@ button:not([class]):hover:not(:disabled) {
 .cp-btn--sm { padding: 2px 10px; font-size: 13px; }
 .cp-btn--lg { padding: 10px 22px; font-size: 16px; }
 
-/* ---------------------------------------------------------------- タグ・状態 */
+/* ---------------------------------------------------------------- tags & status */
 .cp-tag {
   --tag: var(--cp-accent);
   display: inline-block;
@@ -267,24 +303,29 @@ button:not([class]):hover:not(:disabled) {
 .cp-tag--purple { --tag: var(--cp-purple); }
 .cp-tag--orange { --tag: var(--cp-orange); }
 
+/* Status: a colored dot followed by text. Set the state with a modifier. */
 .cp-status {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   color: var(--cp-text-faint);
 }
-.cp-status::before { content: "○"; }
-.cp-status--ok { color: var(--cp-green); }
-.cp-status--ok::before { content: "✔"; }
-.cp-status--warn { color: var(--cp-highlight); }
-.cp-status--warn::before { content: "△"; }
-.cp-status--error { color: var(--cp-pink); }
-.cp-status--error::before { content: "✕"; }
+.cp-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+.cp-status--info { color: var(--cp-info); }
+.cp-status--success { color: var(--cp-success); }
+.cp-status--warning { color: var(--cp-warning); }
+.cp-status--danger { color: var(--cp-danger); }
 
-/* ---------------------------------------------------------------- 進捗・読込 */
+/* ---------------------------------------------------------------- progress & loading */
 .cp-progress {
   height: 10px;
   background: var(--cp-bg);
@@ -310,9 +351,9 @@ button:not([class]):hover:not(:disabled) {
 }
 @keyframes cp-spin { to { transform: rotate(360deg); } }
 
-/* ---------------------------------------------------------------- 通知 */
+/* ---------------------------------------------------------------- alerts */
 .cp-alert {
-  --alert: var(--cp-highlight);
+  --alert: var(--cp-warning);
   margin: 8px 0;
   padding: 8px 12px;
   color: var(--cp-text);
@@ -320,11 +361,11 @@ button:not([class]):hover:not(:disabled) {
   border-left: 3px solid var(--alert);
   white-space: pre-wrap;
 }
-.cp-alert--info { --alert: var(--cp-accent); }
-.cp-alert--ok { --alert: var(--cp-green); }
-.cp-alert--error { --alert: var(--cp-pink); }
+.cp-alert--info { --alert: var(--cp-info); }
+.cp-alert--success { --alert: var(--cp-success); }
+.cp-alert--danger { --alert: var(--cp-danger); }
 
-/* ---------------------------------------------------------------- 面 */
+/* ---------------------------------------------------------------- panels */
 .cp-panel {
   position: relative;
   padding: 16px 22px;
@@ -333,7 +374,7 @@ button:not([class]):hover:not(:disabled) {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--cp-accent) 25%, transparent),
               0 0 18px color-mix(in srgb, var(--cp-accent) 18%, transparent);
 }
-/* 角のブラケット (四隅の一部だけ太く見せる) */
+/* Corner brackets: thick accent on two opposite corners */
 .cp-panel--brackets::before,
 .cp-panel--brackets::after {
   content: "";
@@ -379,7 +420,7 @@ button:not([class]):hover:not(:disabled) {
 }
 .cp-stat__label { font-size: 12px; color: var(--cp-text-soft); }
 
-/* ---------------------------------------------------------------- タブ */
+/* ---------------------------------------------------------------- tabs */
 .cp-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -398,12 +439,12 @@ button:not([class]):hover:not(:disabled) {
 .cp-tab:hover { color: var(--cp-text); background: var(--cp-highlight-wash); }
 .cp-tab[aria-selected="true"] {
   font-weight: 700;
-  color: var(--cp-bg);
+  color: var(--cp-on-fill);
   background: var(--cp-highlight);
   border-color: var(--cp-highlight);
 }
 
-/* ---------------------------------------------------------------- モーダル */
+/* ---------------------------------------------------------------- modal */
 .cp-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -413,7 +454,7 @@ button:not([class]):hover:not(:disabled) {
   justify-content: center;
   padding: 6vh 16px;
   overflow: auto;
-  background: rgba(5, 1, 20, 0.85);
+  background: color-mix(in srgb, var(--cp-bg) 85%, transparent);
 }
 .cp-modal {
   width: min(760px, 100%);
@@ -434,7 +475,7 @@ button:not([class]):hover:not(:disabled) {
   border-top: 1px dashed var(--cp-border);
 }
 
-/* ---------------------------------------------------------------- 上部バー・ツールチップ */
+/* ---------------------------------------------------------------- top bar & tooltip */
 .cp-topbar {
   display: flex;
   align-items: center;
@@ -455,7 +496,7 @@ button:not([class]):hover:not(:disabled) {
   color: var(--cp-accent);
   text-decoration: none;
 }
-.cp-brand::before { content: "// "; color: var(--cp-accent-hot); }
+.cp-brand--prompt::before { content: "// "; color: var(--cp-accent-hot); }
 .cp-spacer { flex: 1; }
 
 [data-cp-tooltip] { position: relative; }
@@ -478,7 +519,7 @@ button:not([class]):hover:not(:disabled) {
 [data-cp-tooltip]:hover::after,
 [data-cp-tooltip]:focus-visible::after { opacity: 1; }
 
-/* ---------------------------------------------------------------- 発光・演出 */
+/* ---------------------------------------------------------------- effects */
 .cp-glow {
   color: var(--cp-accent);
   text-shadow: 0 0 6px color-mix(in srgb, var(--cp-accent) 70%, transparent),
@@ -501,7 +542,7 @@ button:not([class]):hover:not(:disabled) {
   20%, 24%, 55% { opacity: 0.55; }
 }
 
-/* グリッチ: <span class="cp-glitch" data-text="TEXT">TEXT</span> */
+/* Glitch text: <span class="cp-glitch" data-text="TEXT">TEXT</span> */
 .cp-glitch { position: relative; display: inline-block; }
 .cp-glitch::before,
 .cp-glitch::after {
@@ -529,7 +570,7 @@ button:not([class]):hover:not(:disabled) {
   100% { clip-path: inset(65% 0 15% 0); transform: translate(2px, 0); }
 }
 
-/* 走査線: 要素の上に細い横線を重ねる (body に付ければ画面全体) */
+/* Scanlines: thin horizontal lines over an element. On <body> they cover the viewport. */
 .cp-scanlines { position: relative; }
 .cp-scanlines::after {
   content: "";
@@ -539,16 +580,15 @@ button:not([class]):hover:not(:disabled) {
   background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.18) 3px, transparent 4px);
   mix-blend-mode: multiply;
 }
-/* body に付けたときは画面全体を覆う (スクロールしても残る) */
 body.cp-scanlines::after { position: fixed; z-index: 1000; }
 
-/* ---------------------------------------------------------------- レイアウトの補助 */
+/* ---------------------------------------------------------------- layout helpers */
 .cp-stack { display: flex; flex-direction: column; gap: 12px; }
 .cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .cp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .cp-muted { font-size: 13px; color: var(--cp-text-soft); }
 
-/* ---------------------------------------------------------------- 動きを減らす設定 */
+/* ---------------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cyberpunk-css デモ</title>
+  <title>cyberpunk-css demo</title>
   <link rel="stylesheet" href="../dist/cyberpunk.css">
   <style>
-    /* デモ専用の配置だけを書く (テーマ本体には含めない) */
+    /* Layout for this demo page only. Not part of the theme. */
     .demo-main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
     .demo-hero { padding: 28px 32px 24px; margin-bottom: 28px; }
     .demo-hero h1 { margin: 0; font-size: 40px; letter-spacing: 0.1em; }
     .demo-section { margin-top: 36px; }
     .demo-section > h2 { font-size: 20px; border-bottom: 1px dashed var(--cp-border); padding-bottom: 4px; }
     .theme-switch { margin-left: auto; }
+    .demo-modal-static { position: static; background: none; padding: 0 0 40px; }
   </style>
 </head>
 <body class="cp-scanlines">
   <header class="cp-topbar">
-    <span class="cp-brand">cyberpunk-css</span>
-    <span class="cp-muted">ネオン・サイバーパンク調のテーマ</span>
-    <div class="cp-row theme-switch" role="group" aria-label="テーマ">
+    <span class="cp-brand cp-brand--prompt">cyberpunk-css</span>
+    <span class="cp-muted">A neon / cyberpunk CSS theme</span>
+    <div class="cp-row theme-switch" role="group" aria-label="Theme">
       <button class="cp-btn cp-btn--sm" type="button" data-theme="">synth</button>
       <button class="cp-btn cp-btn--sm" type="button" data-theme="acid">acid</button>
       <button class="cp-btn cp-btn--sm" type="button" data-theme="ice">ice</button>
+      <button class="cp-btn cp-btn--sm" type="button" data-theme="light">light</button>
     </div>
   </header>
 
   <main class="demo-main">
     <section class="cp-panel cp-panel--brackets demo-hero">
       <h1><span class="cp-glitch" data-text="NEON GRID">NEON GRID</span></h1>
-      <p class="cp-muted">深い紫黒の背景に、シアンとピンクのネオン枠。本文は白、ネオン色は枠線・見出し・ボタン・状態だけに使う。</p>
+      <p class="cp-muted">Deep violet-black background, cyan and pink neon borders. Body text stays readable; neon colors are reserved for borders, headings, buttons and states.</p>
       <div class="cp-row">
         <span class="cp-glow">SYSTEM ONLINE</span>
         <span class="cp-glow cp-glow--hot cp-flicker">WARNING</span>
@@ -38,23 +40,23 @@
     </section>
 
     <section class="demo-section">
-      <h2>ボタン</h2>
+      <h2>Buttons</h2>
       <div class="cp-row">
-        <button class="cp-btn" type="button">通常</button>
-        <button class="cp-btn cp-btn--primary" type="button">primary</button>
-        <button class="cp-btn cp-btn--hot" type="button">実行する</button>
-        <button class="cp-btn cp-btn--warn" type="button">debug</button>
-        <button class="cp-btn cp-btn--danger" type="button">stop</button>
-        <button class="cp-btn cp-btn--ghost" type="button">ghost</button>
-        <button class="cp-btn cp-btn--sm" type="button">small</button>
-        <button class="cp-btn cp-btn--lg" type="button">large</button>
-        <button class="cp-btn" type="button" disabled>disabled</button>
-        <button class="cp-btn" type="button" data-cp-tooltip="ツールチップ">hover me</button>
+        <button class="cp-btn" type="button">Default</button>
+        <button class="cp-btn cp-btn--primary" type="button">Primary</button>
+        <button class="cp-btn cp-btn--hot" type="button">Run</button>
+        <button class="cp-btn cp-btn--warn" type="button">Warn</button>
+        <button class="cp-btn cp-btn--danger" type="button">Delete</button>
+        <button class="cp-btn cp-btn--ghost" type="button">Ghost</button>
+        <button class="cp-btn cp-btn--sm" type="button">Small</button>
+        <button class="cp-btn cp-btn--lg" type="button">Large</button>
+        <button class="cp-btn" type="button" disabled>Disabled</button>
+        <button class="cp-btn" type="button" data-cp-tooltip="Tooltip text">Hover me</button>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>タグ・状態</h2>
+      <h2>Tags &amp; status</h2>
       <div class="cp-row">
         <span class="cp-tag">default</span>
         <span class="cp-tag cp-tag--pink">pink</span>
@@ -64,98 +66,97 @@
         <span class="cp-tag cp-tag--orange">orange</span>
       </div>
       <div class="cp-row" style="margin-top: 12px">
-        <span class="cp-status">未着手</span>
-        <span class="cp-status cp-status--warn">挑戦中</span>
-        <span class="cp-status cp-status--ok">正解</span>
-        <span class="cp-status cp-status--error">不正解</span>
+        <span class="cp-status cp-status--info">Pending</span>
+        <span class="cp-status cp-status--warning">Warning</span>
+        <span class="cp-status cp-status--success">Passed</span>
+        <span class="cp-status cp-status--danger">Failed</span>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>進捗・通知</h2>
+      <h2>Progress &amp; alerts</h2>
       <div class="cp-stack">
         <div class="cp-progress"><div class="cp-progress__fill" style="width: 62%"></div></div>
-        <div class="cp-row"><span class="cp-spinner"></span><span class="cp-muted">読み込み中…</span></div>
-        <div class="cp-alert cp-alert--info">情報: 次の章が解放された。</div>
-        <div class="cp-alert cp-alert--ok">成功: 5 件すべて合格。</div>
-        <div class="cp-alert cp-alert--error">エラー: 17 行目で ';' が足りない。</div>
-        <div class="cp-alert">注意: 標準では黄色のヒント。</div>
+        <div class="cp-row"><span class="cp-spinner"></span><span class="cp-muted">Loading…</span></div>
+        <div class="cp-alert cp-alert--info">Info: a new section is available.</div>
+        <div class="cp-alert cp-alert--success">Success: all 5 checks passed.</div>
+        <div class="cp-alert cp-alert--danger">Error: line 17 is missing a semicolon.</div>
+        <div class="cp-alert">Warning: the default alert uses the warning color.</div>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>パネル・統計</h2>
+      <h2>Panels &amp; stats</h2>
       <div class="cp-grid">
-        <div class="cp-stat"><span class="cp-stat__value">72%</span><span class="cp-stat__label">完了率</span></div>
-        <div class="cp-stat"><span class="cp-stat__value">14</span><span class="cp-stat__label">連続正解</span></div>
-        <div class="cp-stat"><span class="cp-stat__value">03:41</span><span class="cp-stat__label">残り時間</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">72%</span><span class="cp-stat__label">Complete</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">14</span><span class="cp-stat__label">Streak</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">03:41</span><span class="cp-stat__label">Time left</span></div>
       </div>
       <div class="cp-panel" style="margin-top: 28px">
-        <h3 class="cp-panel__title">入力と出力</h3>
-        <label for="demo-name">名前</label>
-        <input id="demo-name" type="text" placeholder="例: ナイトシティ">
-        <label for="demo-level">難易度</label>
-        <select id="demo-level"><option>易しい</option><option>普通</option><option>難しい</option></select>
-        <label for="demo-stdin">標準入力</label>
+        <h3 class="cp-panel__title">Form</h3>
+        <label for="demo-name">Name</label>
+        <input id="demo-name" type="text" placeholder="e.g. Night City">
+        <label for="demo-level">Level</label>
+        <select id="demo-level"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+        <label for="demo-stdin">Input</label>
         <textarea id="demo-stdin" rows="3">3 5&#10;10 20</textarea>
         <div class="cp-row" style="margin-top: 12px">
-          <label><input type="checkbox" checked> チェックボックス</label>
-          <label><input type="radio" name="r" checked> ラジオ A</label>
-          <label><input type="radio" name="r"> ラジオ B</label>
+          <label><input type="checkbox" checked> Checkbox</label>
+          <label><input type="radio" name="r" checked> Radio A</label>
+          <label><input type="radio" name="r"> Radio B</label>
         </div>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>タブ</h2>
+      <h2>Tabs</h2>
       <div class="cp-tabs" role="tablist">
-        <button class="cp-tab" role="tab" type="button" aria-selected="true">入力例 1</button>
-        <button class="cp-tab" role="tab" type="button" aria-selected="false">入力例 2</button>
-        <button class="cp-tab" role="tab" type="button" aria-selected="false">入力例 3</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="true">Example 1</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="false">Example 2</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="false">Example 3</button>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>文書要素</h2>
-      <p>インラインの <code>System.out.println()</code> や <kbd>Ctrl</kbd>+<kbd>Enter</kbd>、<mark>強調した語</mark>、<a href="#">リンク</a>。</p>
-      <blockquote>引用文。左の赤い線で区別する。</blockquote>
-      <pre><code>public class Main {
-  public static void main(String[] args) {
-    System.out.println("hello, night city");
-  }
-}</code></pre>
+      <h2>Document elements</h2>
+      <p>Inline <code>console.log()</code>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <mark>highlighted text</mark>, and a <a href="#">link</a>.</p>
+      <blockquote>A block quote. The red left rule sets it apart.</blockquote>
+      <pre><code>function greet(name) {
+  console.log("hello, " + name);
+}
+greet("night city");</code></pre>
       <table>
-        <thead><tr><th>項目</th><th>値</th><th>状態</th></tr></thead>
+        <thead><tr><th>Metric</th><th>Value</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>実行時間</td><td>12 ms</td><td><span class="cp-status cp-status--ok">OK</span></td></tr>
-          <tr><td>メモリ</td><td>4.2 MB</td><td><span class="cp-status cp-status--warn">要確認</span></td></tr>
+          <tr><td>Run time</td><td>12 ms</td><td><span class="cp-status cp-status--success">OK</span></td></tr>
+          <tr><td>Memory</td><td>4.2 MB</td><td><span class="cp-status cp-status--warning">Check</span></td></tr>
         </tbody>
       </table>
-      <details><summary>詳細を開く</summary><p>折りたたみの中身。</p></details>
+      <details><summary>Show details</summary><p>Hidden content.</p></details>
     </section>
 
     <section class="demo-section">
-      <h2>演出</h2>
+      <h2>Effects</h2>
       <div class="cp-row">
         <span class="cp-glitch cp-glow" data-text="GLITCH">GLITCH</span>
-        <span class="cp-muted">背景の格子・放射光・走査線は body に最初から入っている。</span>
+        <span class="cp-muted">The background grid, glow and scanlines are on by default. Use <code>.cp-scanlines</code> on any element or on body.</span>
       </div>
     </section>
   </main>
 
-  <div class="cp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="position: static; background: none; padding: 0 0 40px">
+  <div class="cp-modal-backdrop demo-modal-static" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="cp-modal" style="margin: 0 auto">
-      <h2 id="modal-title">提出の確認</h2>
-      <p class="cp-muted">この内容で提出する。提出後は修正できない。</p>
+      <h2 id="modal-title">Confirm submission</h2>
+      <p class="cp-muted">Submit this content? You cannot edit it after submitting.</p>
       <div class="cp-modal__actions">
-        <button class="cp-btn cp-btn--ghost" type="button">戻る</button>
-        <button class="cp-btn cp-btn--hot" type="button">提出する</button>
+        <button class="cp-btn cp-btn--ghost" type="button">Cancel</button>
+        <button class="cp-btn cp-btn--hot" type="button">Submit</button>
       </div>
     </div>
   </div>
 
   <script>
-    // テーマ切り替え: <html data-cp-theme="…"> を付け替える (空なら既定の synth)
+    // Theme switch: set or remove data-cp-theme on <html>. An empty value means the default (synth).
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const name = btn.dataset.theme;
@@ -163,7 +164,7 @@
         else delete document.documentElement.dataset.cpTheme;
       });
     });
-    // タブ: 選択中の aria-selected を付け替える
+    // Tabs: move aria-selected to the clicked tab.
     document.querySelectorAll(".cp-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         tab.parentElement.querySelectorAll(".cp-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
