@@ -2,7 +2,7 @@
 
 深い紫黒の背景に、シアンとピンクのネオン枠を載せる CSS テーマ。依存はなく、JavaScript も使わない。
 
-[English README](README.md)
+[English](README.md) | 日本語
 
 - 1 ファイルで読み込める: `dist/cyberpunk.css` (圧縮版は `dist/cyberpunk.min.css`)
 - 色と書体は `--cp-*` のカスタムプロパティで定義しているので、上書きや独自テーマを作れる
