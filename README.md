@@ -2,7 +2,7 @@
 
 A neon / cyberpunk CSS theme. Dark violet-black backgrounds with cyan and pink glowing borders. No dependencies, no JavaScript.
 
-[日本語版 README](README.ja.md)
+English | [日本語](README.ja.md)
 
 - One file to load: `dist/cyberpunk.css` (or the minified `dist/cyberpunk.min.css`).
 - Every color and font is a CSS custom property (`--cp-*`), so you can override the look or add your own themes.
