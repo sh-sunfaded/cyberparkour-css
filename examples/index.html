@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cyberpunk-css demo</title>
+  <title>Cyber Parkour 概念CSS 部品見本</title>
   <link rel="stylesheet" href="../dist/cyberpunk.css">
   <style>
-    /* Layout for this demo page only. Not part of the theme. */
+    /* この見本ページだけの配置。テーマ本体には含めない */
     .demo-main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
     .demo-hero { padding: 28px 32px 24px; margin-bottom: 28px; }
     .demo-hero h1 { margin: 0; font-size: 40px; letter-spacing: 0.1em; }
@@ -14,56 +14,79 @@
     .demo-section > h2 { font-size: 20px; border-bottom: 1px dashed var(--cp-border); padding-bottom: 4px; }
     .theme-switch { margin-left: auto; }
     .demo-modal-static { position: static; background: none; padding: 0 0 40px; }
+    .demo-call { font-size: 22px; margin: 12px 0 4px; }
+    .demo-colophon { margin-top: 48px; font-size: 12px; line-height: 1.9; }
   </style>
 </head>
 <body class="cp-scanlines">
   <header class="cp-topbar">
-    <span class="cp-brand cp-brand--prompt">cyberpunk-css</span>
-    <span class="cp-muted">A neon / cyberpunk CSS theme</span>
-    <div class="cp-row theme-switch" role="group" aria-label="Theme">
-      <button class="cp-btn cp-btn--sm" type="button" data-theme="">synth</button>
-      <button class="cp-btn cp-btn--sm" type="button" data-theme="acid">acid</button>
-      <button class="cp-btn cp-btn--sm" type="button" data-theme="ice">ice</button>
-      <button class="cp-btn cp-btn--sm" type="button" data-theme="light">light</button>
+    <span class="cp-brand cp-brand--prompt">Cyber Parkour</span>
+    <span class="cp-muted">中華×サイバー×ロック 概念CSS</span>
+    <div class="cp-spacer"></div>
+    <div class="cp-row theme-switch" role="group" aria-label="テーマ">
+      <button class="cp-btn cp-btn--sm" type="button" data-theme="">融合</button>
+      <button class="cp-btn cp-btn--sm" type="button" data-theme="asahi">あさひ</button>
+      <button class="cp-btn cp-btn--sm" type="button" data-theme="fuyuko">冬優子</button>
+      <button class="cp-btn cp-btn--sm" type="button" data-theme="aia">愛依</button>
     </div>
   </header>
 
   <main class="demo-main">
-    <section class="cp-panel cp-panel--brackets demo-hero">
-      <h1><span class="cp-glitch" data-text="NEON GRID">NEON GRID</span></h1>
-      <p class="cp-muted">Deep violet-black background, cyan and pink neon borders. Body text stays readable; neon colors are reserved for borders, headings, buttons and states.</p>
+    <section class="cp-panel cp-panel--brackets cp-panel--scan demo-hero">
+      <div class="cp-row">
+        <span class="cp-seal">電</span>
+        <h1><span class="cp-glitch" data-text="CYBER PARKOUR">CYBER PARKOUR</span></h1>
+      </div>
+      <p class="demo-call" lang="zh-Hans">你准备好了吗？好戏开场了</p>
+      <p class="cp-muted">準備はいいか？ショータイムだ（イントロの呼び込み。訳は二次情報）</p>
       <div class="cp-row">
         <span class="cp-glow">SYSTEM ONLINE</span>
         <span class="cp-glow cp-glow--hot cp-flicker">WARNING</span>
         <span class="cp-glow cp-glow--warn">HIGHLIGHT</span>
       </div>
-    </section>
-
-    <section class="demo-section">
-      <h2>Buttons</h2>
-      <div class="cp-row">
-        <button class="cp-btn" type="button">Default</button>
-        <button class="cp-btn cp-btn--primary" type="button">Primary</button>
-        <button class="cp-btn cp-btn--hot" type="button">Run</button>
-        <button class="cp-btn cp-btn--warn" type="button">Warn</button>
-        <button class="cp-btn cp-btn--danger" type="button">Delete</button>
-        <button class="cp-btn cp-btn--ghost" type="button">Ghost</button>
-        <button class="cp-btn cp-btn--sm" type="button">Small</button>
-        <button class="cp-btn cp-btn--lg" type="button">Large</button>
-        <button class="cp-btn" type="button" disabled>Disabled</button>
-        <button class="cp-btn" type="button" data-cp-tooltip="Tooltip text">Hover me</button>
+      <div class="cp-data" style="margin-top: 16px">
+        <div class="cp-data__row"><span class="cp-data__label">BPM</span><span class="cp-data__value">160</span></div>
+        <div class="cp-data__row"><span class="cp-data__label">時間</span><span class="cp-data__value">4:03</span></div>
+        <div class="cp-data__row"><span class="cp-data__label">品番</span><span class="cp-data__value">LACM-24545</span></div>
+        <div class="cp-data__row"><span class="cp-data__label">発売</span><span class="cp-data__value">2024-09-11</span></div>
       </div>
     </section>
 
+    <div class="cp-cloud" role="presentation"></div>
+
     <section class="demo-section">
-      <h2>Tags &amp; status</h2>
+      <h2>ボタン</h2>
       <div class="cp-row">
-        <span class="cp-tag">default</span>
-        <span class="cp-tag cp-tag--pink">pink</span>
-        <span class="cp-tag cp-tag--yellow">yellow</span>
-        <span class="cp-tag cp-tag--green">green</span>
-        <span class="cp-tag cp-tag--purple">purple</span>
-        <span class="cp-tag cp-tag--orange">orange</span>
+        <button class="cp-btn" type="button">既定</button>
+        <button class="cp-btn cp-btn--primary" type="button">参加する</button>
+        <button class="cp-btn cp-btn--primary" type="button" lang="zh-Hans">快点快点</button>
+        <button class="cp-btn cp-btn--hot" type="button">Run</button>
+        <button class="cp-btn cp-btn--warn" type="button">注意</button>
+        <button class="cp-btn cp-btn--danger" type="button">削除</button>
+        <button class="cp-btn cp-btn--ghost" type="button">控えめ</button>
+        <button class="cp-btn cp-btn--sm" type="button">小</button>
+        <button class="cp-btn cp-btn--lg" type="button">大</button>
+        <button class="cp-btn" type="button" disabled>無効</button>
+        <button class="cp-btn" type="button" data-cp-tooltip="説明テキスト">ホバー</button>
+      </div>
+      <p class="cp-muted">朱塗りのボタンはホバーで蒼のスキャン帯が走る。「快点快点」は「早く早く」（サビ前の合いの手）</p>
+    </section>
+
+    <section class="demo-section">
+      <h2>印章とタグ</h2>
+      <div class="cp-row">
+        <span class="cp-seal">電</span>
+        <span class="cp-seal cp-seal--cyan">音</span>
+        <span class="cp-seal cp-seal--violet">疾</span>
+        <span class="cp-seal cp-seal--gold">迷</span>
+      </div>
+      <div class="cp-row" style="margin-top: 12px">
+        <span class="cp-tag cp-tag--vermilion">芹沢あさひ</span>
+        <span class="cp-tag cp-tag--teal">黛冬優子</span>
+        <span class="cp-tag cp-tag--violet">和泉愛依</span>
+        <span class="cp-tag cp-tag--gold">金</span>
+        <span class="cp-tag cp-tag--cyan">蒼</span>
+        <span class="cp-tag cp-tag--magenta">マゼンタ</span>
       </div>
       <div class="cp-row" style="margin-top: 12px">
         <span class="cp-status cp-status--info">Pending</span>
@@ -74,34 +97,40 @@
     </section>
 
     <section class="demo-section">
-      <h2>Progress &amp; alerts</h2>
+      <h2>進捗と通知</h2>
       <div class="cp-stack">
         <div class="cp-progress"><div class="cp-progress__fill" style="width: 62%"></div></div>
-        <div class="cp-row"><span class="cp-spinner"></span><span class="cp-muted">Loading…</span></div>
-        <div class="cp-alert cp-alert--info">Info: a new section is available.</div>
-        <div class="cp-alert cp-alert--success">Success: all 5 checks passed.</div>
-        <div class="cp-alert cp-alert--danger">Error: line 17 is missing a semicolon.</div>
-        <div class="cp-alert">Warning: the default alert uses the warning color.</div>
+        <div class="cp-row"><span class="cp-spinner"></span><span class="cp-muted">読み込み中…</span></div>
+        <div class="cp-alert cp-alert--info"><span lang="zh-Hans">一、二、三、茄子</span>（ハイ、チーズ。サビ後の掛け声）</div>
+        <div class="cp-alert cp-alert--success">成功: 5件の検査を通過した。</div>
+        <div class="cp-alert cp-alert--danger">エラー: 17行目にセミコロンがない。</div>
+        <div class="cp-alert">警告: 既定の通知は金（警告色）。</div>
       </div>
     </section>
 
+    <div class="cp-cloud" role="presentation"></div>
+
     <section class="demo-section">
-      <h2>Panels &amp; stats</h2>
+      <h2>パネルと統計</h2>
       <div class="cp-grid">
-        <div class="cp-stat"><span class="cp-stat__value">72%</span><span class="cp-stat__label">Complete</span></div>
-        <div class="cp-stat"><span class="cp-stat__value">14</span><span class="cp-stat__label">Streak</span></div>
-        <div class="cp-stat"><span class="cp-stat__value">03:41</span><span class="cp-stat__label">Time left</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">160</span><span class="cp-stat__label">BPM</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">3</span><span class="cp-stat__label">メンバー</span></div>
+        <div class="cp-stat"><span class="cp-stat__value">04:03</span><span class="cp-stat__label">収録時間</span></div>
       </div>
       <div class="cp-panel" style="margin-top: 28px">
-        <h3 class="cp-panel__title">Form</h3>
-        <label for="demo-name">Name</label>
-        <input id="demo-name" type="text" placeholder="e.g. Night City">
-        <label for="demo-level">Level</label>
-        <select id="demo-level"><option>Easy</option><option>Medium</option><option>Hard</option></select>
-        <label for="demo-stdin">Input</label>
-        <textarea id="demo-stdin" rows="3">3 5&#10;10 20</textarea>
+        <h3 class="cp-panel__title">クレジット</h3>
+        <div class="cp-data">
+          <div class="cp-data__row"><span class="cp-data__label">作詞</span><span class="cp-data__value">下地悠</span></div>
+          <div class="cp-data__row"><span class="cp-data__label">作曲</span><span class="cp-data__value">GAK</span></div>
+          <div class="cp-data__row"><span class="cp-data__label">編曲</span><span class="cp-data__value">GAK-amazuti-</span></div>
+          <div class="cp-data__row"><span class="cp-data__label">Mix</span><span class="cp-data__value">岸本泰明</span></div>
+        </div>
+        <div class="cp-row" style="margin-top: 16px">
+          <label for="demo-name">名前</label>
+          <input id="demo-name" type="text" placeholder="例: 夜の電脳都市">
+        </div>
         <div class="cp-row" style="margin-top: 12px">
-          <label><input type="checkbox" checked> Checkbox</label>
+          <label><input type="checkbox" checked> チェック</label>
           <label><input type="radio" name="r" checked> Radio A</label>
           <label><input type="radio" name="r"> Radio B</label>
         </div>
@@ -109,54 +138,64 @@
     </section>
 
     <section class="demo-section">
-      <h2>Tabs</h2>
+      <h2>タブ</h2>
       <div class="cp-tabs" role="tablist">
-        <button class="cp-tab" role="tab" type="button" aria-selected="true">Example 1</button>
-        <button class="cp-tab" role="tab" type="button" aria-selected="false">Example 2</button>
-        <button class="cp-tab" role="tab" type="button" aria-selected="false">Example 3</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="true">例 1</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="false">例 2</button>
+        <button class="cp-tab" role="tab" type="button" aria-selected="false">例 3</button>
       </div>
     </section>
 
     <section class="demo-section">
-      <h2>Document elements</h2>
-      <p>Inline <code>console.log()</code>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <mark>highlighted text</mark>, and a <a href="#">link</a>.</p>
-      <blockquote>A block quote. The red left rule sets it apart.</blockquote>
+      <h2>文章の要素</h2>
+      <p>インラインの <code>console.log()</code>、<kbd>Ctrl</kbd>+<kbd>Enter</kbd>、<mark>強調された文字</mark>、そして <a href="#">リンク</a>。</p>
+      <blockquote>
+        <p lang="zh-Hans">你愿意和我一起享受刺激吗？</p>
+        <p>私と一緒にスリルを楽しんでみませんか（Cメロの誘い。訳は二次情報）</p>
+      </blockquote>
+      <p><span lang="zh-Hans">邀您进入网络奇幻世界</span>（ファンタジーな電脳世界へようこそ。Cメロ）</p>
       <pre><code>function greet(name) {
   console.log("hello, " + name);
 }
 greet("night city");</code></pre>
       <table>
-        <thead><tr><th>Metric</th><th>Value</th><th>Status</th></tr></thead>
+        <thead><tr><th>指標</th><th>値</th><th>状態</th></tr></thead>
         <tbody>
-          <tr><td>Run time</td><td>12 ms</td><td><span class="cp-status cp-status--success">OK</span></td></tr>
-          <tr><td>Memory</td><td>4.2 MB</td><td><span class="cp-status cp-status--warning">Check</span></td></tr>
+          <tr><td>実行時間</td><td>12 ms</td><td><span class="cp-status cp-status--success">OK</span></td></tr>
+          <tr><td>メモリ</td><td>4.2 MB</td><td><span class="cp-status cp-status--warning">確認</span></td></tr>
         </tbody>
       </table>
-      <details><summary>Show details</summary><p>Hidden content.</p></details>
+      <details><summary>詳細を表示</summary><p>隠れた内容。</p></details>
     </section>
 
     <section class="demo-section">
-      <h2>Effects</h2>
+      <h2>効果</h2>
       <div class="cp-row">
         <span class="cp-glitch cp-glow" data-text="GLITCH">GLITCH</span>
-        <span class="cp-muted">The background grid, glow and scanlines are on by default. Use <code>.cp-scanlines</code> on any element or on body.</span>
+        <span class="cp-muted">格子・発光・走査線は既定で有効。<code>.cp-scanlines</code> は任意の要素に付けられ、画面全体へは最上位の要素に付ける。</span>
       </div>
     </section>
-  </main>
 
-  <div class="cp-modal-backdrop demo-modal-static" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="cp-modal" style="margin: 0 auto">
-      <h2 id="modal-title">Confirm submission</h2>
-      <p class="cp-muted">Submit this content? You cannot edit it after submitting.</p>
-      <div class="cp-modal__actions">
-        <button class="cp-btn cp-btn--ghost" type="button">Cancel</button>
-        <button class="cp-btn cp-btn--hot" type="button">Submit</button>
+    <div class="cp-modal-backdrop demo-modal-static" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="cp-modal" style="margin: 0 auto">
+        <h2 id="modal-title">送信の確認</h2>
+        <p class="cp-muted">この内容を送信する？送信後は編集できない。</p>
+        <div class="cp-modal__actions">
+          <button class="cp-btn cp-btn--ghost" type="button">キャンセル</button>
+          <button class="cp-btn cp-btn--primary" type="button">送信</button>
+        </div>
       </div>
     </div>
-  </div>
+
+    <footer class="cp-muted demo-colophon">
+      <p>奥付: 曲はストレイライト「Cyber Parkour」（THE IDOLM@STER SHINY COLORS ECHOES 05、LACM-24545、2024-09-11、Lantis）。作詞 下地悠／作曲 GAK／編曲 GAK-amazuti-。</p>
+      <p>配色は StyleKit「Cyber Chinese」のトークンと、ECHOES 05 ジャケット等の実測値（8x8ブロック平均の近似）による。組版は中日両立のため、言語属性別のフォントスタック・行間1.7・CJK本文の字間なし・偽イタリック禁止を採る。</p>
+      <p>中国語フレーズの訳はピクシブ百科事典経由の二次情報。写真は使用していない。本ページは概念検証用の非公式デモであり、各権利は権利者に帰属する。</p>
+    </footer>
+  </main>
 
   <script>
-    // Theme switch: set or remove data-cp-theme on <html>. An empty value means the default (synth).
+    // テーマ切替: <html> の data-cp-theme を付け替える。空値は既定（融合）
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const name = btn.dataset.theme;
@@ -164,7 +203,7 @@ greet("night city");</code></pre>
         else delete document.documentElement.dataset.cpTheme;
       });
     });
-    // Tabs: move aria-selected to the clicked tab.
+    // タブ: clicked なタブへ aria-selected を移す
     document.querySelectorAll(".cp-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         tab.parentElement.querySelectorAll(".cp-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));

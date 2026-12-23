@@ -1,12 +1,12 @@
 {
   "name": "cyberpunk-css",
-  "version": "0.1.0",
-  "description": "A dependency-free neon / cyberpunk CSS theme with themeable tokens",
-  "keywords": ["css", "theme", "cyberpunk", "neon", "dark", "stylesheet"],
+  "version": "0.2.0",
+  "description": "A dependency-free Cyber Chinese fusion CSS theme (vermilion and gold over neon cyan and violet) with bilingual zh-Hans/ja typography. Concept: Straylight 'Cyber Parkour'.",
+  "keywords": ["css", "theme", "cyberpunk", "neon", "dark", "stylesheet", "cyber-chinese", "cjk", "bilingual"],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sh-sunfaded/cyberpank-css.git"
+    "url": "git+https://github.com/sh-sunfaded/cyberparkour-css.git"
   },
   "style": "dist/cyberpunk.css",
   "main": "dist/cyberpunk.css",
