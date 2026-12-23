@@ -1,0 +1,748 @@
+/* =====================================================================
+   cyberpunk-css v0.2: 「Cyber Parkour」概念CSS
+   中華×サイバー×ロックの融合（Cyber Chinese 系）。依存なし。
+
+   概念の出典:
+   - 曲: ストレイライト「Cyber Parkour」(THE IDOLM@STER SHINY COLORS
+     ECHOES 05, LACM-24545)。作曲者自身の説明は「中華＋サイバー＋ロック」
+   - 配色: StyleKit「Cyber Chinese」トークン（朱 #d4553a・金 #c9a227・
+     近黒 #0a0a0a・ネオン蒼 #00d4ff・ネオン紫 #a020f0・淡紫 #9f9aff）に、
+     ECHOES 05 ジャケット等の実測値（8x8ブロック平均の近似）をアクセント
+     として加えたもの
+   - 組版: 中日両立のため、言語ごとの属性で字形とフォントを切り替える
+     （行間1.7・CJK本文に字間を付けない・偽イタリック禁止）
+
+   0.1.0 からの破壊的変更:
+   - テーマのプリセットを acid/ice/light から asahi/fuyuko/aia（メンバー色）へ
+   - タグの修飾子を新パレット名へ改名（--pink 等 → --vermilion 等）
+   - --primary と --hot の役割を入替（primary=朱の塗り、hot=ネオンの塗り）
+   - spinner の角丸を廃止（全面直角の方針）
+   - 部品追加: .cp-seal / .cp-data / .cp-cloud / .cp-panel--scan
+
+   色と書体はすべて CSS カスタムプロパティ (--cp-*)。部品は .cp-* クラス。
+   素の HTML 要素 (body, a, table, pre, input, ...) も直接整える。
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  color-scheme: dark;
+
+  /* 面: 近黒の地、朱をにごらせたパネル、金の枠 */
+  --cp-bg: #0a0a0a;                                    /* ページの地（近黒） */
+  --cp-grid: color-mix(in srgb, var(--cp-deep-purple) 22%, var(--cp-bg)); /* 格子（実測の深紫） */
+  --cp-surface: color-mix(in srgb, var(--cp-vermilion) 6%, var(--cp-bg));  /* パネル（朱6%） */
+  --cp-surface-raised: color-mix(in srgb, var(--cp-vermilion) 10%, var(--cp-bg));
+  --cp-surface-deep: #050505;                          /* 入力欄・コードブロック */
+  --cp-border: color-mix(in srgb, var(--cp-gold) 35%, var(--cp-bg));       /* 金の罫線 */
+
+  /* 文字 */
+  --cp-text: #f3efe6;
+  --cp-text-soft: #d8cfc0;
+  --cp-text-faint: #a89f90;
+  --cp-chalk: #e8fbff;                                 /* コードの文字 */
+  --cp-heading: var(--cp-pale-violet);                 /* 見出し（最も明るい段） */
+
+  /* 原色パレット。出典をコメントに記す */
+  --cp-vermilion: #d4553a;   /* 朱。StyleKit Cyber Chinese。伝統側の主色 */
+  --cp-gold: #c9a227;        /* 金。同上。ジャケットの金チェーンとも対応 */
+  --cp-cyan: #00d4ff;        /* ネオン蒼。サイバー側の主色 */
+  --cp-violet: #a020f0;      /* ネオン紫。層状の発光に使う */
+  --cp-pale-violet: #9f9aff; /* 淡紫。ハイライトと反射テキスト */
+  --cp-magenta: #ec64ea;     /* マゼンタ。実測: イラストのネオンリング右下 */
+  --cp-deep-purple: #472fbc; /* 深紫。実測: ジャケット右下 */
+  --cp-deep-blue: #0b459b;   /* 深青。実測: イラスト左上 */
+  --cp-teal: #7ec4b3;        /* ティール。実測: リリック動画パネル左・サムネのリング */
+  --cp-pink-pale: #ecbfdc;   /* 淡ピンク。実測: ジャケット左下 */
+
+  /* メンバー色（ストレイライト） */
+  --cp-asahi: var(--cp-vermilion);  /* 芹沢あさひ: 橙（朱） */
+  --cp-fuyuko: var(--cp-teal);      /* 黛冬優子: 緑（実測ティールで近似） */
+  --cp-aia: var(--cp-violet);       /* 和泉愛依: 紫 */
+
+  /* 状態の色。テーマでは変えない */
+  --cp-info: var(--cp-cyan);
+  --cp-success: var(--cp-teal);
+  --cp-warning: var(--cp-gold);
+  --cp-danger: var(--cp-magenta);
+
+  /* 役割の色。テーマのプリセットが上書きする */
+  --cp-accent: var(--cp-cyan);          /* リンク・既定ボタン・サイバー側の主役 */
+  --cp-accent-hot: var(--cp-vermilion); /* 強い操作・選択・伝統側の主役 */
+  --cp-highlight: var(--cp-gold);       /* 強調・選択中・フォーカス */
+  --cp-on-fill: #0a0a0a;                /* 塗りの上に載せる文字 */
+
+  /* 薄い塗り */
+  --cp-highlight-wash: color-mix(in srgb, var(--cp-gold) 14%, var(--cp-bg));
+  --cp-danger-wash: color-mix(in srgb, var(--cp-magenta) 12%, var(--cp-bg));
+
+  /* 発光（二重ネオン）と金の縁 */
+  --cp-glow-dual: 0 0 16px rgba(0, 212, 255, 0.45), 0 0 40px rgba(160, 32, 240, 0.30);
+  --cp-glow-dual-strong: 0 0 24px rgba(0, 212, 255, 0.65), 0 0 64px rgba(160, 32, 240, 0.45);
+  --cp-gold-rim: inset 0 0 0 1px rgba(201, 162, 39, 0.60);
+
+  /* 書体（フォントファイルは同梱しない。利用側が読み込むかシステムフォントに落ちる） */
+  --cp-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --cp-font-display: "Noto Serif SC", "Noto Serif JP", "Songti SC", "Hiragino Mincho ProN",
+    "Yu Mincho", Georgia, serif;
+  --cp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Noto Sans Mono CJK JP", monospace;
+}
+
+/* --------------------------------------- 中日両立組版（lang で字形と書体を分ける） */
+/* 同じ漢字でも中日で字形が違うため、lang 属性がフォント選択の鍵になる。
+   :root より後に書くこと（同じ詳細度では後勝ち）。 */
+:lang(zh-Hans) {
+  --cp-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", "Noto Sans JP", sans-serif;
+  --cp-font-display: "Noto Serif SC", "Songti SC", "SimSun", "Noto Serif JP", Georgia, serif;
+}
+:lang(ja) {
+  --cp-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans",
+    "Yu Gothic UI", "Noto Sans JP", "PingFang SC", sans-serif;
+  --cp-font-display: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho",
+    "Noto Serif SC", Georgia, serif;
+}
+:lang(zh-Hans), :lang(ja) { line-break: strict; }
+/* 偽イタリック禁止: CJK の強調は太字と色で行う */
+em:lang(zh-Hans), em:lang(ja), i:lang(zh-Hans), i:lang(ja) {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* テーマ presets: <html data-cp-theme="...">（または任意の要素）に付ける */
+html[data-cp-theme="asahi"] {  /* 芹沢あさひ: 橙（朱） */
+  --cp-accent: #ff9e64;
+  --cp-accent-hot: var(--cp-vermilion);
+  --cp-highlight: var(--cp-gold);
+  --cp-heading: #ffc9a8;
+}
+html[data-cp-theme="fuyuko"] { /* 黛冬優子: 緑 */
+  --cp-accent: var(--cp-teal);
+  --cp-accent-hot: #3ecf8e;
+  --cp-highlight: var(--cp-gold);
+  --cp-heading: #b8f0dd;
+}
+html[data-cp-theme="aia"] {    /* 和泉愛依: 紫 */
+  --cp-accent: var(--cp-violet);
+  --cp-accent-hot: var(--cp-magenta);
+  --cp-highlight: var(--cp-pale-violet);
+  --cp-heading: #d8c8ff;
+}
+
+/* ---------------------------------------------------------------- base elements */
+*, *::before, *::after { box-sizing: border-box; }
+* { scrollbar-width: thin; scrollbar-color: var(--cp-accent) var(--cp-surface-deep); }
+
+html { color-scheme: dark; background: var(--cp-bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cp-text);
+  font-family: var(--cp-font-body);
+  font-size: 16px;   /* CJK 本文は 16px 以上 */
+  line-height: 1.7;  /* CJK は欧文より広めに */
+  background-color: var(--cp-bg);
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(160, 32, 240, 0.20), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 88% 0%, rgba(212, 85, 58, 0.14), transparent 70%),
+    linear-gradient(var(--cp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+  margin: 1.2em 0 0.5em;
+  font-family: var(--cp-font-display);
+  line-height: 1.35;
+  letter-spacing: 0.04em;  /* ディスプレイ段の字間。本文には付けない */
+  color: var(--cp-heading);
+}
+h1 {
+  font-size: 2rem;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--cp-accent) 45%, transparent),
+               0 0 32px rgba(160, 32, 240, 0.30);
+}
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1rem; }
+p { margin: 0.75em 0; }
+
+a {
+  color: var(--cp-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cp-gold) 50%, transparent);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--cp-heading); text-decoration-color: var(--cp-heading); }
+
+:focus-visible {
+  outline: 3px solid var(--cp-highlight);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--cp-bg);
+}
+::selection { background: var(--cp-accent-hot); color: var(--cp-on-fill); }
+
+ul, ol { padding-left: 1.4em; }
+li::marker { color: var(--cp-accent-hot); }
+hr {
+  height: 1px;
+  margin: 1.5em 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--cp-gold), var(--cp-vermilion), transparent);
+}
+blockquote {
+  margin: 1em 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--cp-vermilion);
+  color: var(--cp-text-soft);
+  font-size: 14px;
+  background: color-mix(in srgb, var(--cp-vermilion) 6%, var(--cp-bg));
+}
+summary { cursor: pointer; font-weight: 700; color: var(--cp-accent); }
+
+code, kbd, samp, pre, textarea, input, select, button {
+  font-family: var(--cp-font-mono);
+}
+code {
+  padding: 0 5px;
+  font-size: 0.92em;
+  color: var(--cp-chalk);
+  background: var(--cp-highlight-wash);
+}
+pre {
+  margin: 1em 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cp-chalk);
+  background: var(--cp-surface-deep);
+  border: 1px solid var(--cp-border);
+  border-left: 3px solid var(--cp-cyan);
+}
+pre code { padding: 0; font-size: inherit; color: inherit; background: none; }
+kbd {
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--cp-chalk);
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-cyan);
+  border-bottom-width: 2px;
+}
+mark { padding: 0 0.2em; color: var(--cp-on-fill); background: var(--cp-highlight); }
+
+table { margin: 1em 0; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--cp-border); }
+th { font-weight: 700; color: var(--cp-heading); border-bottom: 2px solid var(--cp-gold); }
+
+label {
+  display: block;
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cp-gold);
+}
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--cp-text);
+  background: var(--cp-surface-deep);
+  border: 1px solid var(--cp-border);
+  border-radius: 0;
+  outline: none;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cp-cyan);
+  box-shadow: 0 0 0 1px var(--cp-cyan), 0 0 12px rgba(0, 212, 255, 0.35);
+}
+::placeholder { color: var(--cp-text-faint); opacity: 1; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--cp-vermilion); }
+:disabled { opacity: 0.5; }
+
+/* ---------------------------------------------------------------- buttons */
+/* 素の <button>（クラスなし）は既定の見た目。クラス付きは .cp-btn 系。
+   トランジションはすべて 400ms 以内。角丸は 0。 */
+.cp-btn,
+button:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 18px;
+  font: 700 14px/1.4 var(--cp-font-body);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--cp-accent);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--cp-accent) 70%, transparent);
+  border-radius: 0;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cp-accent) 25%, transparent);
+  cursor: pointer;
+  transition: background-color 240ms, color 240ms, border-color 240ms,
+    box-shadow 240ms, transform 120ms;
+}
+.cp-btn:hover:not(:disabled),
+button:not([class]):hover:not(:disabled) {
+  color: var(--cp-on-fill);
+  background: var(--cp-accent);
+}
+.cp-btn:active:not(:disabled) { transform: translate(1px, 1px); }
+.cp-btn:disabled, button:not([class]):disabled { opacity: 0.45; cursor: default; }
+
+/* primary: 朱の塗り（Vermilion Button のレシピ）。ホバーで蒼のスキャン帯が走る */
+.cp-btn--primary {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 28px;
+}
+.cp-btn--primary,
+.cp-btn.cp-btn--primary:hover:not(:disabled) {
+  color: var(--cp-on-fill);
+  background: var(--cp-vermilion);
+  border-color: color-mix(in srgb, var(--cp-gold) 70%, transparent);
+  box-shadow: 0 0 20px rgba(212, 85, 58, 0.40);
+}
+.cp-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(0, 212, 255, 0.25) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 400ms linear;
+}
+.cp-btn--primary:hover:not(:disabled) {
+  border-color: var(--cp-gold);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.45);
+}
+.cp-btn--primary:hover:not(:disabled)::after { transform: translateX(130%); }
+.cp-btn--primary:active:not(:disabled) { transform: scale(0.98); }
+
+/* hot: ネオンの塗り。強い操作 */
+.cp-btn--hot,
+.cp-btn.cp-btn--hot:hover:not(:disabled) {
+  color: var(--cp-on-fill);
+  background: var(--cp-accent);
+  border-color: var(--cp-accent);
+}
+.cp-btn--hot {
+  padding: 8px 30px;
+  font-size: 15px;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cp-accent) 50%, transparent);
+}
+.cp-btn--hot:hover:not(:disabled) { filter: brightness(1.12); }
+
+/* warn: 金の塗り */
+.cp-btn--warn,
+.cp-btn.cp-btn--warn:hover:not(:disabled) {
+  color: var(--cp-on-fill);
+  background: var(--cp-highlight);
+  border-color: var(--cp-highlight);
+}
+.cp-btn--warn {
+  color: var(--cp-highlight);
+  background: transparent;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cp-highlight) 30%, transparent);
+}
+
+/* danger: マゼンタの塗り */
+.cp-btn--danger,
+.cp-btn.cp-btn--danger:hover:not(:disabled) {
+  color: var(--cp-on-fill);
+  background: var(--cp-danger);
+  border-color: var(--cp-danger);
+}
+.cp-btn--danger { color: var(--cp-danger); background: transparent; box-shadow: none; }
+
+.cp-btn--ghost {
+  font-weight: 400;
+  color: var(--cp-text-soft);
+  border-color: color-mix(in srgb, var(--cp-gold) 40%, transparent);
+  box-shadow: none;
+}
+.cp-btn--ghost:hover:not(:disabled) { color: var(--cp-text); background: var(--cp-highlight-wash); }
+
+.cp-btn--sm { padding: 2px 10px; font-size: 13px; }
+.cp-btn--lg { padding: 10px 22px; font-size: 16px; }
+
+/* ---------------------------------------------------------------- tags & status */
+.cp-tag {
+  --tag: var(--cp-cyan);
+  display: inline-block;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--cp-text);
+  background: color-mix(in srgb, var(--tag) 14%, var(--cp-bg));
+  border-left: 4px solid var(--tag);
+}
+.cp-tag--vermilion { --tag: var(--cp-vermilion); }
+.cp-tag--gold { --tag: var(--cp-gold); }
+.cp-tag--cyan { --tag: var(--cp-cyan); }
+.cp-tag--violet { --tag: var(--cp-violet); }
+.cp-tag--magenta { --tag: var(--cp-magenta); }
+.cp-tag--teal { --tag: var(--cp-teal); }
+
+/* 状態: 色付きの点と文字。修飾子で状態を変える */
+.cp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--cp-text-faint);
+}
+.cp-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+.cp-status--info { color: var(--cp-info); }
+.cp-status--success { color: var(--cp-success); }
+.cp-status--warning { color: var(--cp-warning); }
+.cp-status--danger { color: var(--cp-danger); }
+
+/* ---------------------------------------------------------------- progress & loading */
+.cp-progress {
+  height: 10px;
+  background: var(--cp-bg);
+  border: 1px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+}
+.cp-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cp-accent), var(--cp-violet));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--cp-accent) 60%, transparent);
+  transition: width 400ms;
+}
+
+/* 角丸なしの方針に合わせ、回転する正方形にする */
+.cp-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid var(--cp-border);
+  border-top-color: var(--cp-cyan);
+  border-radius: 0;
+  animation: cp-spin 0.8s linear infinite;
+}
+@keyframes cp-spin { to { transform: rotate(360deg); } }
+
+/* ---------------------------------------------------------------- alerts */
+.cp-alert {
+  --alert: var(--cp-warning);
+  margin: 8px 0;
+  padding: 8px 12px;
+  color: var(--cp-text);
+  background: color-mix(in srgb, var(--alert) 12%, var(--cp-bg));
+  border-left: 3px solid var(--alert);
+  white-space: pre-wrap;
+}
+.cp-alert--info { --alert: var(--cp-info); }
+.cp-alert--success { --alert: var(--cp-success); }
+.cp-alert--danger { --alert: var(--cp-danger); }
+
+/* ---------------------------------------------------------------- panels */
+/* Lattice Panel のレシピ: 朱6%の塗り、金の1px枠、二重ネオンの発光 */
+.cp-panel {
+  position: relative;
+  padding: 24px;
+  background-color: var(--cp-surface);
+  border: 1px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+  box-shadow: var(--cp-glow-dual);
+}
+/* 四隅の金の角括弧（12px）。背景グラデーションで描く */
+.cp-panel--brackets {
+  background-image:
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold)),
+    linear-gradient(var(--cp-gold), var(--cp-gold));
+  background-size: 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px;
+  background-position: left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+/* ホバーで蒼のスキャン帯が斜めに走る */
+.cp-panel--scan { overflow: hidden; }
+.cp-panel--scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(0, 212, 255, 0.16) 50%, transparent 58%);
+  transform: translateX(-130%);
+  transition: transform 400ms linear;
+}
+.cp-panel--scan:hover::after { transform: translateX(130%); }
+
+.cp-panel__title {
+  margin: 0 0 10px;
+  padding-left: 10px;
+  font-family: var(--cp-font-display);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--cp-heading);
+  border-left: 4px solid var(--cp-gold);
+}
+
+/* ---------------------------------------------------------------- seal / data / cloud */
+/* 印章（Seal Stamp）: 朱の正方形にセリフの文字 */
+.cp-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--cp-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cp-on-fill);
+  background: var(--cp-vermilion);
+  border-radius: 0;
+  box-shadow: 0 0 12px rgba(212, 85, 58, 0.50);
+}
+.cp-seal--cyan { background: var(--cp-cyan); box-shadow: 0 0 12px rgba(0, 212, 255, 0.50); }
+.cp-seal--violet { background: var(--cp-violet); box-shadow: 0 0 12px rgba(160, 32, 240, 0.50); }
+.cp-seal--gold { background: var(--cp-gold); box-shadow: 0 0 12px rgba(201, 162, 39, 0.50); }
+
+/* ネオンデータ行: 左に金のラベル、右に蒼の数値。金の罫線で区切る */
+.cp-data {
+  font-family: var(--cp-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border-top: 1px solid color-mix(in srgb, var(--cp-gold) 15%, transparent);
+}
+.cp-data__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  min-height: 32px;
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--cp-gold) 15%, transparent);
+}
+.cp-data__label { color: var(--cp-gold); }
+.cp-data__value {
+  color: var(--cp-cyan);
+  text-align: right;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.50);
+}
+
+/* 雲紋（Cloud Motif）: 金40%の回文様を流す区切り。装飾は画面に最大2か所。
+   回文様をインラインの図形データで近似している（外部ファイルなし） */
+.cp-cloud {
+  height: 24px;
+  margin: 1.5em 0;
+  border: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 18 H8 V6 H16 V18 H24 V6 H32 V18 H40 V6 H48' fill='none' stroke='rgba(201,162,39,0.4)' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: auto 24px;
+  animation: cp-cloud-drift 3s linear infinite;
+}
+@keyframes cp-cloud-drift { to { background-position: 48px 0; } }
+
+/* ---------------------------------------------------------------- stats */
+.cp-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  background: var(--cp-surface-raised);
+  border-left: 3px solid var(--cp-gold);
+}
+.cp-stat__value {
+  font-family: var(--cp-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cp-accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--cp-accent) 60%, transparent);
+}
+.cp-stat__label { font-size: 12px; color: var(--cp-text-soft); }
+
+/* ---------------------------------------------------------------- tabs */
+.cp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-bottom: 2px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+}
+.cp-tab {
+  padding: 4px 12px;
+  font: 13px var(--cp-font-body);
+  color: var(--cp-text-soft);
+  background: var(--cp-surface-raised);
+  border: 1px solid var(--cp-border);
+  border-bottom: 0;
+  cursor: pointer;
+}
+.cp-tab:hover { color: var(--cp-text); background: var(--cp-highlight-wash); }
+.cp-tab[aria-selected="true"] {
+  font-weight: 700;
+  color: var(--cp-on-fill);
+  background: var(--cp-highlight);
+  border-color: var(--cp-highlight);
+}
+
+/* ---------------------------------------------------------------- modal */
+.cp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 16px;
+  overflow: auto;
+  background: color-mix(in srgb, var(--cp-bg) 85%, transparent);
+}
+.cp-modal {
+  width: min(760px, 100%);
+  padding: 26px 32px 22px;
+  background: var(--cp-surface);
+  border: 1px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+  box-shadow: var(--cp-glow-dual),
+    8px 8px 0 color-mix(in srgb, var(--cp-violet) 25%, transparent);
+}
+.cp-modal h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: 0.06em; }
+.cp-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--cp-border);
+}
+
+/* ---------------------------------------------------------------- top bar & tooltip */
+.cp-topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 24px;
+  background: var(--cp-surface-deep);
+  border-bottom: 2px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+  box-shadow: 0 2px 0 var(--cp-bg),
+    0 4px 20px rgba(160, 32, 240, 0.25);
+}
+.cp-brand {
+  font-family: var(--cp-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-gold);
+  text-decoration: none;
+}
+.cp-brand--prompt::before { content: "// "; color: var(--cp-vermilion); }
+.cp-spacer { flex: 1; }
+
+[data-cp-tooltip] { position: relative; }
+[data-cp-tooltip]::after {
+  content: attr(data-cp-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--cp-text);
+  background: var(--cp-surface-deep);
+  border: 1px solid color-mix(in srgb, var(--cp-gold) 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+[data-cp-tooltip]:hover::after,
+[data-cp-tooltip]:focus-visible::after { opacity: 1; }
+
+/* ---------------------------------------------------------------- effects */
+.cp-glow {
+  color: var(--cp-accent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--cp-accent) 70%, transparent),
+               0 0 18px color-mix(in srgb, var(--cp-accent) 45%, transparent);
+}
+.cp-glow--hot {
+  color: var(--cp-accent-hot);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--cp-accent-hot) 70%, transparent),
+               0 0 18px color-mix(in srgb, var(--cp-accent-hot) 45%, transparent);
+}
+.cp-glow--warn {
+  color: var(--cp-highlight);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--cp-highlight) 70%, transparent),
+               0 0 18px color-mix(in srgb, var(--cp-highlight) 45%, transparent);
+}
+
+.cp-flicker { animation: cp-flicker 3.5s infinite; }
+@keyframes cp-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.55; }
+}
+
+/* グリッチ文字: <span class="cp-glitch" data-text="TEXT">TEXT</span> */
+.cp-glitch { position: relative; display: inline-block; }
+.cp-glitch::before,
+.cp-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cp-glitch::before { color: var(--cp-accent-hot); animation: cp-glitch-a 2.6s infinite steps(1); }
+.cp-glitch::after { color: var(--cp-accent); animation: cp-glitch-b 3.1s infinite steps(1); }
+@keyframes cp-glitch-a {
+  0%   { clip-path: inset(10% 0 70% 0); transform: translate(-3px, 0); }
+  20%  { clip-path: inset(55% 0 20% 0); transform: translate(3px, 0); }
+  40%  { clip-path: inset(30% 0 45% 0); transform: translate(-2px, 0); }
+  60%  { clip-path: inset(80% 0 5% 0);  transform: translate(2px, 0); }
+  80%  { clip-path: inset(5% 0 85% 0);  transform: translate(-1px, 0); }
+  100% { clip-path: inset(40% 0 40% 0); transform: translate(1px, 0); }
+}
+@keyframes cp-glitch-b {
+  0%   { clip-path: inset(70% 0 5% 0);  transform: translate(2px, 0); }
+  25%  { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 0); }
+  50%  { clip-path: inset(50% 0 30% 0); transform: translate(3px, 0); }
+  75%  { clip-path: inset(10% 0 80% 0); transform: translate(-1px, 0); }
+  100% { clip-path: inset(65% 0 15% 0); transform: translate(2px, 0); }
+}
+
+/* 走査線: 要素に細い横線を重ねる。<body> に付けると画面全体を覆う */
+.cp-scanlines { position: relative; }
+.cp-scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.18) 3px, transparent 4px);
+  mix-blend-mode: multiply;
+}
+body.cp-scanlines::after { position: fixed; z-index: 1000; }
+
+/* ---------------------------------------------------------------- layout helpers */
+.cp-stack { display: flex; flex-direction: column; gap: 12px; }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cp-muted { font-size: 13px; color: var(--cp-text-soft); }
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
